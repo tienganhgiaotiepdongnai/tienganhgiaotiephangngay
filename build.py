@@ -4,7 +4,7 @@ c=json.loads(P('site.json').read_text('utf-8'));S=c['site'];T=c['trang'];U=S['ur
 e=lambda s:html.escape(s,quote=True)
 url=lambda p:U+'/'+p['slug']
 link=lambda p:f"<a href='/{p['slug']}'>{e(p.get('menu') or p['h1'])}</a>"
-for k in('slug','title','desc'):
+for k in('slug','title','desc','h1'):
     v=[p[k] for p in T];assert len(v)==len(set(v)),'trùng '+k
 bad=[f"{p['slug']}: title {len(p['title'])}, desc {len(p['desc'])}" for p in T if len(p['title'])>60 or not 120<=len(p['desc'])<=158]
 assert not bad,bad
@@ -15,17 +15,29 @@ main{max-width:792px;margin:auto;padding:24px 16px}h1{font-size:clamp(1.8rem,6vw
 P('style.css').write_text(CSS+'\n','utf-8')
 old=json.loads(P('lastmod.json').read_text()) if P('lastmod.json').exists() else {}
 new={};home=T[0];posts=[p for p in T if p.get('loai')=='bai']
+by={p['slug']:p for p in T};kind=lambda k:[p for p in T if p.get('loai')==k]
+items=lambda a:'<ul>'+''.join(f"<li>{link(x)}: {e(x['desc'])}</li>" for x in a)+'</ul>'
 biz={"@type":"LocalBusiness","@id":U+"/#org","name":S['ten'],"url":U+"/","address":{"@type":"PostalAddress","streetAddress":S['duong'],"addressLocality":S['tp'],"addressCountry":"VN"},"areaServed":S['khuvuc']}
 if S['dienthoai']:biz['telephone']=S['dienthoai']
 nap=f"<strong>{e(S['ten'])}</strong><br>Địa chỉ: {e(S['duong'])}, TP {e(S['tp'])} (khu vực {e(S['khuvuc'])})"+(f"<br>Điện thoại: <a href='tel:{S['dienthoai'].replace(' ','')}'>{e(S['dienthoai'])}</a>" if S['dienthoai'] else '')
+neo=''
+if c.get('neo_cu'):
+    assert all(v.strip('/') in by for v in c['neo_cu'].values()),'neo_cu trỏ tới trang không có'
+    neo='<script>(function(m){var t=m[location.hash];if(t)location.replace(t)})('+json.dumps(c['neo_cu']).replace('<','\\u003c')+')</script>'
 def write(n,s):P(n).write_text(s,'utf-8')
 for p in T:
     bai=p.get('loai')=='bai'
-    trail=[home]+([T[3]] if bai else [])+([p] if p['slug'] else [])
+    trail=[home]+([T[3]] if p.get('loai') in('bai','chuyenmuc') else [])+([by[p['cm']]] if p.get('cm') else [])+([T[2]] if p.get('loai')=='khoahoc' else [])+([p] if p['slug'] else [])
     g=[biz,{"@type":"WebSite","@id":U+"/#web","url":U+"/","name":S['ten']},{"@type":"WebPage","url":url(p),"name":p['title'],"description":p['desc'],"inLanguage":"vi"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":x.get('menu') or x['h1'],"item":url(x)} for i,x in enumerate(trail)]}]
     if bai:g.append({"@type":"Article","headline":p['h1'],"mainEntityOfPage":url(p),"publisher":{"@id":U+"/#org"}})
     body=p['body']
-    if p['slug']=='bai-viet':body+='<ul>'+''.join(f"<li>{link(x)}: {e(x['desc'])}</li>" for x in posts)+'</ul>'
+    if p['slug']=='bai-viet':body+='<h2>Chuyên mục</h2>'+items(kind('chuyenmuc'))+'<h2>Bài viết</h2>'+items(posts)
+    if p.get('loai')=='chuyenmuc':body+=items([x for x in posts if x['cm']==p['slug']])
+    if p['slug']=='khoa-hoc' and kind('khoahoc'):body+=items(kind('khoahoc'))
+    if p.get('loai')=='khoahoc':g.append({"@type":"Course","name":p['h1'],"description":p['desc'],"url":url(p),"provider":{"@id":U+"/#org"}})
+    if p.get('faq'):
+        body+='<h2>Câu hỏi thường gặp</h2>'+''.join(f"<details><summary>{e(q)}</summary><p>{e(an)}</p></details>" for q,an in p['faq'])
+        g.append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":an}} for q,an in p['faq']]})
     if p['slug']=='lien-he':body='<p>'+nap+'</p>'+body
     more=[x for x in (posts if bai else T[:4]+posts) if x is not p][:4]
     ld=json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False).replace('<','\\u003c')
@@ -34,9 +46,9 @@ for p in T:
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t}</title><meta name="description" content="{d}"><meta name="keywords" content="{e(', '.join(p['kw']))}">
 <link rel="canonical" href="{url(p)}"><meta property="og:type" content="{'article' if bai else 'website'}"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url(p)}">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}">
+<meta property="og:image" content="{U}/og.png"><meta name="twitter:image" content="{U}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{ld}</script></head><body>
+<script type="application/ld+json">{ld}</script>{neo if not p['slug'] else ''}</head><body>
 <header><nav aria-label="Menu chính">{''.join(link(x) for x in T if x.get('menu'))}</nav></header><main>
 <nav class="crumb" aria-label="Đường dẫn">{' / '.join(link(x) for x in trail)}</nav>
 <h1>{e(p['h1'])}</h1>{body}
