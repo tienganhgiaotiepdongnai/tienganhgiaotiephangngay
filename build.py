@@ -12,7 +12,7 @@ CSS=""":root{--m:#0b5563;--v:#ffd23f;--c:#17323a}*{box-sizing:border-box}body{ma
 header,footer{background:var(--m);color:#fff;padding:16px max(16px,50% - 380px)}a{color:var(--m)}header a,footer a{color:#fff}nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 main{max-width:792px;margin:auto;padding:24px 16px}h1{font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.2}
 .chat span{display:block;width:fit-content;background:var(--v);padding:10px 18px;border-radius:20px 20px 20px 2px;margin:8px 0}.chat span+span{margin-left:auto;background:var(--m);color:#fff;border-radius:20px 20px 2px 20px}.crumb,.tags{font-size:.85rem}"""
-P('style.css').write_text(CSS+'\n','utf-8')
+P('style.css').write_text(CSS+'\n'+'.center-info{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;font-size:14px;line-height:1.7}.center-info>div{flex:1 1 280px;min-width:0}.center-info strong{font-size:17px}.center-info a{color:#fff;font-weight:700}.center-map iframe{display:block;width:100%;max-width:600px;height:auto;aspect-ratio:4/3}\n','utf-8')
 old=json.loads(P('lastmod.json').read_text()) if P('lastmod.json').exists() else {}
 new={};home=T[0];posts=[p for p in T if p.get('loai')=='bai']
 by={p['slug']:p for p in T};kind=lambda k:[p for p in T if p.get('loai')==k]
@@ -21,6 +21,7 @@ biz={"@type":"LocalBusiness","@id":U+"/#org","name":S['ten'],"url":U+"/","addres
 if S['dienthoai']:biz['telephone']=S['dienthoai']
 nap=f"<strong>{e(S['ten'])}</strong><br>Địa chỉ: {e(S['duong'])}, TP {e(S['tp'])} (khu vực {e(S['khuvuc'])})"+(f"<br>Điện thoại: <a href='tel:{S['dienthoai'].replace(' ','')}'>{e(S['dienthoai'])}</a>" if S['dienthoai'] else '')
 neo=''
+FOOT='<div class="center-info"><div><strong>Trung Tâm Tiếng Anh Giao Tiếp Biên Hoà</strong><p>Địa chỉ: 19/6 Đường Thầy Trần, khu phố 6, phường Long Bình, tp Đồng Nai (ngay công viên 30/4 Hố Nai - hông giáo xứ Hà Nội)</p><p>Hotline: <a href="tel:0903774745">0903774745</a> Thầy Trần.</p></div><div class="center-map"><iframe title="Bản đồ Trung Tâm Tiếng Anh Giao Tiếp Biên Hoà" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.94231795904!2d106.8939123!3d10.967726599999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174dd2769dbb169%3A0x6fadca216c6bc91a!2zVGnhur9uZyBBbmggR2lhbyBUaeG6v3AgQmnDqm4gSG_DoA!5e0!3m2!1svi!2s!4v1798011696626!5m2!1svi!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>'
 if c.get('neo_cu'):
     assert all(v.strip('/') in by for v in c['neo_cu'].values()),'neo_cu trỏ tới trang không có'
     neo='<script>(function(m){var t=m[location.hash];if(t)location.replace(t)})('+json.dumps(c['neo_cu']).replace('<','\\u003c')+')</script>'
@@ -53,7 +54,7 @@ for p in T:
 <nav class="crumb" aria-label="Đường dẫn">{' / '.join(link(x) for x in trail)}</nav>
 <h1>{e(p['h1'])}</h1>{body}
 <h2>Khám phá thêm</h2><ul>{''.join('<li>'+link(x)+'</li>' for x in more)}</ul><p class="tags">{' '.join(p['tags'])}</p>
-</main><footer>{nap}</footer></body></html>
+</main><footer>{FOOT}</footer></body></html>
 """
     name=(p['slug'] or 'index')+'.html';write(name,out)
     h=hashlib.sha256(out.encode()).hexdigest()[:16]
