@@ -1,9 +1,57 @@
-# Website Tiếng Anh Giao Tiếp Hàng Ngày
-- Sửa SEO, nội dung, số điện thoại: `site.json` (tệp duy nhất). Không sửa trực tiếp các tệp .html.
-- Thêm tab: thêm một mục vào `trang`, có `menu`. Thêm bài: thêm mục có `"loai":"bai"`, không có `menu`.
-- Mỗi mục cần slug, h1, title (tối đa 60), desc (120–158), kw, tags, body.
-- Chạy thử: `python build.py`
-- Chuyên mục: `"loai":"chuyenmuc"`; bài viết trỏ tới bằng `"cm":"slug-chuyên-mục"`.
-- Khóa học: `"loai":"khoahoc"`, đủ các trường như một trang, không có `menu`. Chỉ ghi thông tin thật.
-- FAQ: thêm `"faq":[["câu hỏi","trả lời"]]` vào trang.
-- Link #neo cũ: `"neo_cu":{"#ten-neo":"/slug"}` (chuyển bằng JS, không phải 301).
+# Tiếng Anh Giao Tiếp Hàng Ngày
+
+Website học tiếng Anh miễn phí, chạy tĩnh (static site), không cần backend, cơ sở dữ liệu, API key hoặc gói dịch vụ trả phí.
+
+## Nội dung học
+
+- 3 cấp độ: Sơ cấp (A1–A2), Trung cấp (B1–B2), Cao cấp (C1–C2).
+- Mỗi cấp có 500 mục từ vựng/cụm từ với IPA, nghĩa tiếng Việt, ví dụ song ngữ và nút phát âm.
+- Mỗi cấp có 500 hội thoại 6 lượt lời, theo tình huống và có chức năng nghe cả đoạn.
+- 4 kỹ năng riêng: Listening, Speaking, Reading, Writing; mục tiêu và hoạt động luyện tập phân theo cấp độ.
+- Tìm kiếm, lọc chủ đề, phân trang, đánh dấu từ đã học, yêu thích và bài kiểm tra 10 câu.
+- Tiến độ và danh sách yêu thích lưu trên trình duyệt bằng localStorage (trên thiết bị/trình duyệt đang dùng).
+
+## Chạy thử
+
+Mở `index.html` bằng trình duyệt hiện đại. Để tránh giới hạn `file://` ở một số trình duyệt, có thể chạy máy chủ tĩnh:
+
+```bash
+python -m http.server 8000
+```
+
+Sau đó mở `http://localhost:8000`.
+
+## Đưa lên GitHub Pages
+
+1. Giải nén toàn bộ ZIP và đẩy tất cả tệp/thư mục lên nhánh `main`.
+2. Vào **Settings → Pages**.
+3. Chọn **Deploy from a branch**, nhánh `main`, thư mục `/ (root)`, rồi lưu.
+4. Đợi GitHub Pages hoàn tất triển khai và mở URL được cấp.
+
+Các liên kết nội bộ dùng đường dẫn tương đối và trang HTML có đuôi `.html`, để hoạt động cả khi website được đặt trong đường dẫn dự án GitHub Pages. Cloudflare Pages cũng có thể triển khai trực tiếp từ cùng thư mục gốc.
+
+## Build và kiểm thử
+
+```bash
+python build.py
+python validate_learning_data.py
+node --check app.js
+```
+
+`build.py` tạo/cập nhật các trang SEO và giữ trang học tương tác làm `index.html`. Workflow GitHub Actions chạy build tự động khi có thay đổi trên `main`.
+
+## Phát âm
+
+Nút loa dùng Web Speech API (`speechSynthesis`) của trình duyệt với giọng tiếng Anh mặc định có sẵn trên thiết bị. Giọng và chất lượng có thể khác nhau tùy hệ điều hành/trình duyệt; đây không phải bản ghi âm người bản ngữ. Cần kết nối internet để tải font Google Fonts; chức năng học cốt lõi không phụ thuộc font ngoài.
+
+## Nguồn tham khảo phương pháp
+
+- British Council LearnEnglish: https://learnenglish.britishcouncil.org/free-resources
+- British Council – Listening: https://learnenglish.britishcouncil.org/free-resources/listening
+- British Council – Speaking: https://learnenglish.britishcouncil.org/free-resources/speaking
+- British Council – Reading: https://learnenglish.britishcouncil.org/free-resources/reading
+- BBC Learning English: https://www.bbclearningenglish.org/
+- VOA Learning English: https://learningenglish.voanews.com/
+- Cambridge Dictionary Pronunciation: https://dictionary.cambridge.org/pronunciation/
+
+Bài học, ví dụ và hội thoại trong website được biên soạn/tạo mới theo chủ đề và mục tiêu học; các nguồn trên dùng để tham khảo phương pháp và phân cấp, không sao chép nguyên nội dung của họ.

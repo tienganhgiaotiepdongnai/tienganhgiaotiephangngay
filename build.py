@@ -2,8 +2,8 @@ import json,hashlib,datetime,re,pathlib,html
 P=pathlib.Path
 c=json.loads(P('site.json').read_text('utf-8'));S=c['site'];T=c['trang'];U=S['url']
 e=lambda s:html.escape(s,quote=True)
-url=lambda p:U+'/'+p['slug']
-link=lambda p:f"<a href='/{p['slug']}'>{e(p.get('menu') or p['h1'])}</a>"
+url=lambda p:U+'/'+(p['slug']+'.html' if p['slug'] else '')
+link=lambda p:f"<a href='./{p['slug']+'.html' if p['slug'] else ''}'>{e(p.get('menu') or p['h1'])}</a>"
 for k in('slug','title','desc','h1'):
     v=[p[k] for p in T];assert len(v)==len(set(v)),'trùng '+k
 bad=[f"{p['slug']}: title {len(p['title'])}, desc {len(p['desc'])}" for p in T if len(p['title'])>60 or not 120<=len(p['desc'])<=158]
@@ -30,7 +30,7 @@ for p in T:
     trail=[home]+([T[3]] if p.get('loai') in('bai','chuyenmuc') else [])+([by[p['cm']]] if p.get('cm') else [])+([T[2]] if p.get('loai')=='khoahoc' else [])+([p] if p['slug'] else [])
     g=[biz,{"@type":"WebSite","@id":U+"/#web","url":U+"/","name":S['ten']},{"@type":"WebPage","url":url(p),"name":p['title'],"description":p['desc'],"inLanguage":"vi"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":x.get('menu') or x['h1'],"item":url(x)} for i,x in enumerate(trail)]}]
     if bai:g.append({"@type":"Article","headline":p['h1'],"mainEntityOfPage":url(p),"publisher":{"@id":U+"/#org"}})
-    body=p['body']
+    body=re.sub(r"href=['\"]/(?!/)([^'\"]+)['\"]", lambda m: "href='./"+(m.group(1).removesuffix('.html')+'.html' if not m.group(1).endswith('.html') else m.group(1))+"'", p['body'])
     if p['slug']=='bai-viet':body+='<h2>Chuyên mục</h2>'+items(kind('chuyenmuc'))+'<h2>Bài viết</h2>'+items(posts)
     if p.get('loai')=='chuyenmuc':body+=items([x for x in posts if x['cm']==p['slug']])
     if p['slug']=='khoa-hoc' and kind('khoahoc'):body+=items(kind('khoahoc'))
@@ -47,7 +47,7 @@ for p in T:
 <title>{t}</title><meta name="description" content="{d}"><meta name="keywords" content="{e(', '.join(p['kw']))}">
 <link rel="canonical" href="{url(p)}"><meta property="og:type" content="{'article' if bai else 'website'}"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url(p)}">
 <meta property="og:image" content="{U}/og.png"><meta name="twitter:image" content="{U}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="./style.css">
 <script type="application/ld+json">{ld}</script>{neo if not p['slug'] else ''}</head><body>
 <header><nav aria-label="Menu chính">{''.join(link(x) for x in T if x.get('menu'))}</nav></header><main>
 <nav class="crumb" aria-label="Đường dẫn">{' / '.join(link(x) for x in trail)}</nav>
@@ -69,3 +69,7 @@ broken=[(p['slug'],h) for p in T for h in re.findall(r"""href=["'](/[^"'#]*)""",
 assert not broken,broken
 assert all(P((p['slug'] or 'index')+'.html').read_text('utf-8').count('<h1')==1 and p['kw'] and p['tags'] for p in T)
 print('OK:',len(T),'trang, title/desc trùng 0, link nội bộ hỏng 0')
+
+# Keep the interactive learning experience as the generated homepage.
+if P('app-index.html').exists():
+    P('index.html').write_text(P('app-index.html').read_text('utf-8'), 'utf-8')
