@@ -49,7 +49,7 @@
  </div>
  <div class="workspace">
   <div class="workspace-top"><div><span class="eyebrow" id="activeLevelEyebrow">BEGINNER · A1–A2</span><h3 id="workspaceTitle">Không chỉ học từ – hãy dùng được tiếng Anh</h3></div><div class="progress-pill"><span class="progress-dot"></span><span id="progressLabel">0 từ đã đánh dấu hoàn thành</span></div></div>
-  <div class="tabs" role="tablist" aria-label="Khu vực học"><button class="tab active" data-tab="vocabulary" role="tab">📖 Từ vựng</button><button class="tab" data-tab="dialogues" role="tab">💬 Hội thoại</button><button class="tab" data-tab="skills" role="tab">🎧 4 kỹ năng</button><button class="tab" data-tab="quiz" role="tab">✍️ Kiểm tra</button></div>
+  <div class="tabs" role="tablist" aria-label="Khu vực học"><button class="tab active" data-tab="vocabulary" role="tab">📖 Từ vựng</button><button class="tab" data-tab="dialogues" role="tab">💬 Hội thoại</button><button class="tab" data-tab="skills" role="tab">🎧 4 kỹ năng</button><button class="tab" data-tab="quiz" role="tab">✍️ Kiểm tra</button><button class="tab" data-tab="activities" role="tab">🎮 Games & luyện tập</button></div>
   <div id="panel-vocabulary" class="tab-panel">
    <div class="panel-intro"><div><h4>Kho từ vựng theo chủ đề</h4><p>Mỗi mục có IPA, nghĩa tiếng Việt, ví dụ và nút nghe phát âm.</p></div><span class="result-count" id="vocabCount">500 mục</span></div>
    <div class="filters"><label class="searchbox"><span>⌕</span><input id="vocabSearch" type="search" placeholder="Tìm từ, nghĩa tiếng Việt hoặc chủ đề…" autocomplete="off"></label><select id="vocabTopic" aria-label="Lọc chủ đề"><option value="">Tất cả chủ đề</option></select><select id="vocabSort" aria-label="Sắp xếp"><option value="default">Thứ tự bài học</option><option value="az">A → Z</option><option value="za">Z → A</option></select></div>
@@ -64,6 +64,11 @@
    <div class="panel-intro"><div><h4>Phát triển đồng đều 4 kỹ năng</h4><p>Chọn kỹ năng để xem mục tiêu và bài luyện phù hợp cấp độ.</p></div></div>
    <div class="skill-switch" id="skillSwitch"><button class="skill-chip active" data-skill="listening">🎧 Nghe</button><button class="skill-chip" data-skill="speaking">🗣️ Nói</button><button class="skill-chip" data-skill="reading">📚 Đọc</button><button class="skill-chip" data-skill="writing">✍️ Viết</button></div>
    <div class="skill-content" id="skillContent"></div>
+  </div>
+  <div id="panel-activities" class="tab-panel" hidden>
+   <div class="panel-intro"><div><h4>Học qua trò chơi và thử thách</h4><p>Mỗi hoạt động khai thác 500 bản ghi học tập của cấp độ đang chọn; xem báo cáo kiểm định để biết số từ gốc khác nhau. Chọn trò chơi, luyện theo lượt và xem phản hồi ngay.</p></div><span class="result-count" id="activityBankCount">500 mục / hoạt động</span></div>
+   <div class="activity-modes" id="activityModes"></div>
+   <div class="activity-stage" id="activityStage" aria-live="polite"></div>
   </div>
   <div id="panel-quiz" class="tab-panel" hidden>
    <div class="panel-intro"><div><h4>Kiểm tra nhanh từ vựng</h4><p>10 câu ngẫu nhiên từ kho từ vựng cấp độ hiện tại. Làm lại để ôn tập.</p></div></div>

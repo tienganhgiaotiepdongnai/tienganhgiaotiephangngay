@@ -40,3 +40,32 @@ for page_file in P(".").glob("*.html"):
         if target and not (page_file.parent/target).exists():
             raise AssertionError(("broken local link",page_file.name,href))
 print("OK: liên kết nội bộ trên các trang HTML đều có tệp đích.")
+
+# Quality gates for the interactive practice bank. Each mode draws from every vocabulary record.
+MODES = {"flashcards", "listen", "guess", "missing", "cloze", "choice"}
+assert len(MODES) == 6
+for key, level in data["levels"].items():
+    assert len(level["vocabulary"]) == 500
+    words = [x["word"].strip().lower() for x in level["vocabulary"]]
+    assert len(set(words)) == 500, (key, "duplicate activity prompts")
+    assert all(x["ipa"].startswith("/") and x["ipa"].endswith("/") for x in level["vocabulary"])
+    assert all(len(x["word"]) > 1 and len(x["meaning"]) > 0 for x in level["vocabulary"])
+    assert not any("the the" in line["text"].lower() for d in level["dialogues"] for line in d["lines"])
+    assert not any(re.search(r"\b[12] years of experience\b", line["text"]) for d in level["dialogues"] for line in d["lines"])
+    print(f"OK activities {key}: {len(MODES)} modes × 500 source items = {len(MODES)*500} exercise records")
+print("NOTE: automated checks verify structure, counts, formatting and selected error patterns; they do not certify CEFR alignment or replace expert linguistic review.")
+
+# Report lexical uniqueness separately from the 500-row count. Context suffixes are not new headwords.
+for key, level in data["levels"].items():
+    roots = [re.sub(r" (in everyday conversation|at work|at home)$", "", x["word"]) for x in level["vocabulary"]]
+    print(f"WARNING {key}: 500 vocabulary rows but only {len(set(roots))} distinct headwords after removing context suffixes")
+
+# Check that the six interactive modes are wired into the app and all cloze items have a matching example token.
+app_js = P("app.js").read_text("utf-8")
+for mode in MODES:
+    assert f"id:'{mode}'" in app_js, ("missing activity mode", mode)
+for key, level in data["levels"].items():
+    for item in level["vocabulary"]:
+        target = re.sub(r" (in everyday conversation|at work|at home)$", "", item["word"])
+        assert re.search(r"(?<!\\w)" + re.escape(target) + r"(?!\\w)", item["example"], re.I), (key, "cloze example missing target", target)
+    print(f"OK {key}: all 500 cloze records contain the answer in their example sentence")
