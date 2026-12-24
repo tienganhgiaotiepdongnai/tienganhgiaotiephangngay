@@ -1,4 +1,5 @@
 import json,hashlib,datetime,re,pathlib,html
+import content
 P=pathlib.Path
 c=json.loads(P('site.json').read_text('utf-8'));S=c['site'];T=c['trang'];U=S['url']
 e=lambda s:html.escape(s,quote=True)

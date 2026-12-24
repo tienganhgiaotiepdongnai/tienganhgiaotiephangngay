@@ -25,3 +25,19 @@ const all=document.createElement('div');all.className='skills-all';$('#skillCont
 const skills=l=>{const d=window.LEARNING_DATA.levels[l].skills;all.innerHTML=[['listening','🎧 Nghe'],['speaking','🗣️ Nói'],['reading','📚 Đọc'],['writing','✍️ Viết']].map(([k,t])=>`<article><h4>${t}: ${d[k].title}</h4><p>${d[k].goal}</p><ol>${d[k].tasks.map(x=>`<li>${x}</li>`).join('')}</ol></article>`).join('')};
 document.querySelectorAll('.level-card').forEach(b=>b.addEventListener('click',()=>skills(b.dataset.level)));skills('beginner');
 })();
+(()=>{
+const say=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)};
+const mix=a=>a.sort(()=>Math.random()-.5);
+function game(k){
+const all=[...document.querySelectorAll('#phraseList .phrase')].map(p=>[p.querySelector('b').textContent,p.querySelector('span').textContent]);
+const [en,vi]=mix(all.slice())[0],box=document.querySelector('#game');
+const opts=i=>mix([[en,vi][i],...mix(all.filter(x=>x[0]!==en)).slice(0,3).map(x=>x[i])]).map(o=>`<button type="button" class="chip" data-ok="${+(o===[en,vi][i])}">${o}</button>`).join(' ');
+const words=en.split(' '),w=words[words.length-1].replace(/[^a-z']/gi,'');
+box.innerHTML=[`<p><b>${en}</b></p>${opts(1)}`,`<button type="button" class="say" data-say="${en}">🔊 Nghe</button><p></p>${opts(0)}`,`<p><b>${vi}</b></p>${opts(0)}`,`<p>${vi}</p><p>${en.replace(w,`<input data-a="${w}" aria-label="Điền từ">`)}</p>`,`<p>${vi}</p><p>${mix(words.slice()).join(' / ')}</p><details><summary>Xem đáp án</summary><p>${en}</p></details>`][k]+`<p><button type="button" class="chip on" data-game="${k}">Câu tiếp theo</button></p>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.say)say(d.say);
+if(d.game)game(+d.game);
+if(d.ok)b.style.background=d.ok==='1'?'#b9efc5':'#ffc9c9';
+if(d.t){const g=b.closest('.tg'),kids=[...g.children];[...kids[0].children].forEach(x=>x.classList.toggle('on',x===b));kids.slice(1).forEach((x,i)=>x.classList.toggle('on',i===+d.t))}});
+document.addEventListener('input',ev=>{const i=ev.target;if(i.dataset.a)i.style.background=i.value.trim().toLowerCase()===i.dataset.a.toLowerCase()?'#b9efc5':''});
+})();

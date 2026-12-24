@@ -49,3 +49,7 @@ main{max-width:none;padding:0 clamp(12px,2.5vw,48px)}
 .phrase{display:block;width:100%;text-align:left;border:0;border-top:1px solid #e3ecf0;background:none;padding:8px 0;font:inherit;cursor:pointer;color:#123d56}
 .phrase span{display:block;font-size:14px;color:#526c79}
 .quiz-area{max-width:900px}
+.pane{display:none}.pane.on{display:block}
+#lessons input,#game input{border:1px solid #8aa4b0;border-radius:6px;padding:4px}
+#lessons textarea{width:100%}
+.say{border:0;background:#e3ecf0;border-radius:6px;padding:4px 8px;cursor:pointer}
