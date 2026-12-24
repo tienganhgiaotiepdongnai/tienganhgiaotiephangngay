@@ -9,8 +9,8 @@ for k in('slug','title','desc','h1'):
 bad=[f"{p['slug']}: title {len(p['title'])}, desc {len(p['desc'])}" for p in T if len(p['title'])>60 or not 120<=len(p['desc'])<=158]
 assert not bad,bad
 CSS=""":root{--m:#0b5563;--v:#ffd23f;--c:#17323a}*{box-sizing:border-box}body{margin:0;font:17px/1.7 'Be Vietnam Pro',system-ui,sans-serif;color:var(--c);background:#fff}
-header,footer{background:var(--m);color:#fff;padding:16px max(16px,50% - 380px)}a{color:var(--m)}header a,footer a{color:#fff}nav{display:flex;flex-wrap:wrap;gap:4px 18px}
-main{max-width:792px;margin:auto;padding:24px 16px}h1{font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.2}
+header,footer{background:var(--m);color:#fff;padding:16px max(16px,50% - 700px)}a{color:var(--m)}header a,footer a{color:#fff}nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+main{max-width:1448px;margin:auto;padding:24px 16px}h1{font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.2}
 .chat span{display:block;width:fit-content;background:var(--v);padding:10px 18px;border-radius:20px 20px 20px 2px;margin:8px 0}.chat span+span{margin-left:auto;background:var(--m);color:#fff;border-radius:20px 20px 2px 20px}.crumb,.tags{font-size:.85rem}"""
 P('style.css').write_text(CSS+'\n'+'.center-info{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;font-size:14px;line-height:1.7}.center-info>div{flex:1 1 280px;min-width:0}.center-info strong{font-size:17px}.center-info a{color:#fff;font-weight:700}.center-map iframe{display:block;width:100%;max-width:600px;height:auto;aspect-ratio:4/3}\n','utf-8')
 old=json.loads(P('lastmod.json').read_text()) if P('lastmod.json').exists() else {}
@@ -37,7 +37,7 @@ for p in T:
     if p['slug']=='khoa-hoc' and kind('khoahoc'):body+=items(kind('khoahoc'))
     if p.get('loai')=='khoahoc':g.append({"@type":"Course","name":p['h1'],"description":p['desc'],"url":url(p),"provider":{"@id":U+"/#org"}})
     if p.get('faq'):
-        body+='<h2>Câu hỏi thường gặp</h2>'+''.join(f"<details><summary>{e(q)}</summary><p>{e(an)}</p></details>" for q,an in p['faq'])
+        body+='<h2>Câu hỏi thường gặp</h2>'+''.join(f"<details open><summary>{e(q)}</summary><p>{e(an)}</p></details>" for q,an in p['faq'])
         g.append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":an}} for q,an in p['faq']]})
     if p['slug']=='lien-he':body='<p>'+nap+'</p>'+body
     more=[x for x in (posts if bai else T[:4]+posts) if x is not p][:4]
