@@ -59,5 +59,29 @@
     "advanced: 146 examples use reusable sentence frames and 2870 dialogue line occurrences repeat across dialogue entries; editorial review is needed.",
     "IPA was regenerated using a speech engine; it is a reference transcription, not verified dictionary IPA.",
     "Automated checks cannot certify CEFR level, pragmatic naturalness, translation accuracy or assessment validity."
+  ],
+  "curriculum_map": {
+    "vocabulary_topic_groups": 40,
+    "grammar_units": 24,
+    "pronunciation_units": 22,
+    "listening_units": 30,
+    "speaking_units": 30,
+    "reading_units": 30,
+    "writing_units": 30,
+    "real_life_conversation_scenarios": 40
+  },
+  "build_update_notes": [
+    "Added a structured curriculum map with 40 vocabulary themes, 24 grammar units, 22 pronunciation units, 30 units per skill and 40 real-life scenarios.",
+    "Changed public-facing counts to vocabulary records rather than claiming distinct headwords.",
+    "Added contextual practice prompts for dialogue role-play.",
+    "The original vocabulary examples, machine-generated IPA and repeated dialogue lines still require human editorial review."
+  ],
+  "remaining_editorial_limitations": [
+    "Context-label variants mean 500 rows are not 500 unique headwords per level.",
+    "Some vocabulary example sentences remain templated.",
+    "Dialogue line repetition remains in the original dialogue bank.",
+    "IPA is machine-generated and not manually dictionary-verified.",
+    "Browser speech synthesis is not native-speaker audio.",
+    "Speaking and writing do not yet have reliable automated scoring rubrics."
   ]
 }

@@ -23,12 +23,13 @@ Sau đó mở `http://localhost:8000`.
 
 ## Đưa lên GitHub Pages
 
-1. Giải nén toàn bộ ZIP và đẩy tất cả tệp/thư mục lên nhánh `main`.
-2. Vào **Settings → Pages**.
-3. Chọn **Deploy from a branch**, nhánh `main`, thư mục `/ (root)`, rồi lưu.
-4. Đợi GitHub Pages hoàn tất triển khai và mở URL được cấp.
+1. Tạo repository GitHub mới.
+2. Giải nén ZIP và upload **toàn bộ nội dung bên trong thư mục dự án** lên nhánh `main` (bao gồm thư mục ẩn `.github`).
+3. Vào **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**.
+4. Mở tab **Actions**, chờ workflow “Build and deploy to GitHub Pages” chạy xong.
+5. Mở URL được GitHub cấp trong phần Pages hoặc trong kết quả workflow.
 
-Các liên kết nội bộ dùng đường dẫn tương đối và trang HTML có đuôi `.html`, để hoạt động cả khi website được đặt trong đường dẫn dự án GitHub Pages. Cloudflare Pages cũng có thể triển khai trực tiếp từ cùng thư mục gốc.
+Workflow tự chạy `python build.py`, kiểm định dữ liệu, kiểm tra cú pháp JavaScript rồi triển khai. Nếu muốn dùng Cloudflare Pages, chọn kết nối repository và đặt build command `python build.py`, output directory `.`.
 
 ## Build và kiểm thử
 
@@ -72,3 +73,15 @@ Reference frameworks and activity inspiration:
 - CEFR Companion Volume: https://www.coe.int/en/web/education/newsroom/-/asset_publisher/fkf5o6A9gZZK/content/id/63912058
 - British Council vocabulary games: https://learnenglish.britishcouncil.org/free-resources/vocabulary/games
 - Cambridge English learner activities: https://www.cambridgeenglish.org/learning-english/activities-for-learners
+
+## Bản đồ chương trình A1–C2
+
+Trang chủ có thêm mục **Bản đồ kiến thức A1–C2**, gồm 40 nhóm chủ đề từ vựng, 24 đơn vị ngữ pháp, 22 đơn vị phát âm/IPA, 30 đơn vị cho mỗi kỹ năng nghe–nói–đọc–viết và 40 tình huống giao tiếp thực tế. Đây là bản đồ kiểm kê chương trình và định hướng biên soạn; không nên hiểu rằng mọi đơn vị đã có bài giảng, audio người thật hoặc hệ thống chấm điểm tự động hoàn chỉnh.
+
+## Lưu ý chất lượng dữ liệu
+
+- Website đang có 500 bản ghi từ vựng và 500 hội thoại ở mỗi cấp. Một số bản ghi từ vựng là biến thể/cụm từ gắn nhãn ngữ cảnh, không phải 500 headwords độc lập.
+- Một số ví dụ và câu thoại vẫn có khuôn mẫu/lặp; IPA là dữ liệu máy tạo và cần đối chiếu thủ công.
+- Nút phát âm dùng giọng đọc có sẵn trên thiết bị, không phải audio thu âm người thật.
+- Phân cấp A1–C2 chỉ tham chiếu CEFR, không phải chứng nhận hay bài thi CEFR chính thức.
+- Xem `QUALITY-AUDIT.md` và `QUALITY-AUDIT.json` để biết số liệu và phần việc biên tập còn lại.

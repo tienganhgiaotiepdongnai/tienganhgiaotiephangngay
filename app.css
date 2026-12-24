@@ -53,3 +53,8 @@ main{max-width:none;padding:0 clamp(12px,2.5vw,48px)}
 #lessons input,#game input{border:1px solid #8aa4b0;border-radius:6px;padding:4px}
 #lessons textarea{width:100%}
 .say{border:0;background:#e3ecf0;border-radius:6px;padding:4px 8px;cursor:pointer}
+
+/* Structured curriculum map */
+.curriculum-section{scroll-margin-top:24px}.curriculum-group{border:1px solid #dce6e9;border-radius:16px;background:#fff;margin:14px 0;padding:0 18px;box-shadow:0 5px 18px rgba(15,55,70,.04)}.curriculum-group>summary{cursor:pointer;list-style:none;padding:18px 2px;font-weight:800;color:#173f50;font-size:1.05rem}.curriculum-group>summary::-webkit-details-marker{display:none}.curriculum-group>summary:after{content:'＋';float:right;color:#0b7180}.curriculum-group[open]>summary:after{content:'−'}.curriculum-intro{color:#5b7078;margin:0 0 14px}.curriculum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:10px;padding:0 0 18px}.curriculum-card{display:grid;grid-template-columns:34px 1fr;gap:10px;border:1px solid #edf1f2;border-radius:12px;padding:12px;background:#fbfdfd}.curriculum-no{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#e8f3f4;color:#0b6370;font-size:.78rem;font-weight:800}.curriculum-card h4{margin:2px 0 5px;font-size:.96rem;color:#193e4a}.curriculum-card p{margin:0;color:#536970;font-size:.88rem;line-height:1.55}.curriculum-card .curriculum-example{margin-top:7px;color:#375b63}.main-nav a{white-space:nowrap}
+
+.content-quality-note{max-width:1400px;margin:14px auto 0;padding:12px 16px;border-left:4px solid #d6a72d;background:#fff9e9;color:#66552c;border-radius:8px;font-size:.9rem;line-height:1.6}

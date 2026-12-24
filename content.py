@@ -1,5 +1,6 @@
 # Sinh bài học thành HTML tĩnh (sửa dữ liệu ở đây rồi chạy build.py)
 import re,json,random,pathlib,html
+from curriculum import render_curriculum
 P=pathlib.Path;e=html.escape
 # (cấp, chủ đề, bài đọc: *từ cần điền*, câu hỏi|đáp án, câu luyện nói, đề viết|bài mẫu)
 U=[
@@ -79,7 +80,7 @@ main=[(k,tabs(v,k)) for k,v in zip(['🎧 Nghe','🗣️ Nói','📚 Đọc','�
 sec='<!--bh--><section class="section" id="lessons"><h2>Kho bài học theo kỹ năng</h2>'+tabs(main,'m')+'</section><!--/bh-->\n'
 h=P('app-index.html').read_text('utf-8')
 h=re.sub(r'<!--bh-->.*?<!--/bh-->\n','',h,flags=re.S)
-h=h.replace('<section class="section" id="phrases">',sec+'<section class="section" id="phrases">')
+h=h.replace('<section class="section" id="phrases">',sec+render_curriculum()+'<section class="section" id="phrases">')
 # mẫu câu: ghi sẵn vào HTML
 ph=''.join(f'<article><h3>{n}</h3>'+''.join('<button type="button" class="phrase"><b>{}</b><span>{}</span></button>'.format(*r.split('|')) for r in b.split(';'))+'</article>' for n,b in re.findall(r"^'([^']+)':`([^`]+)`",P('extra.js').read_text('utf-8'),re.M))
 h=re.sub(r'(<div class="phrase-grid" id="phraseList">).*?(</div>)',lambda m:m[1]+ph+m[2],h,count=1,flags=re.S)
