@@ -1,7 +1,7 @@
-import json,hashlib,datetime,re,pathlib,html
+import json,hashlib,datetime,re,pathlib,html,os
 import content
 P=pathlib.Path
-c=json.loads(P('site.json').read_text('utf-8'));S=c['site'];T=c['trang'];U=S['url']
+c=json.loads(P('site.json').read_text('utf-8'));S=c['site'];T=c['trang'];U=os.environ.get('SITE_URL', S['url']).rstrip('/')
 e=lambda s:html.escape(s,quote=True)
 url=lambda p:U+'/'+(p['slug']+'.html' if p['slug'] else '')
 link=lambda p:f"<a href='./{p['slug']+'.html' if p['slug'] else ''}'>{e(p.get('menu') or p['h1'])}</a>"
@@ -65,7 +65,6 @@ write('lastmod.json',json.dumps(new)+'\n')
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f"<url><loc>{url(p)}</loc><lastmod>{new[p['slug']][1]}</lastmod></url>\n" for p in T)+'</urlset>\n')
 write('robots.txt',f"User-agent: *\nAllow: /\nSitemap: {U}/sitemap.xml\n")
 write('llms.txt',f"# {S['ten']}\n\n> {S['duong']}, TP {S['tp']}\n\n"+''.join(f"- [{p['h1']}]({url(p)}): {p['desc']}\n" for p in T))
-write('_redirects','/index /  301\n')
 ok={'/'+p['slug'] for p in T}|{'/style.css'}
 broken=[(p['slug'],h) for p in T for h in re.findall(r"""href=["'](/[^"'#]*)""",P((p['slug'] or 'index')+'.html').read_text('utf-8')) if h not in ok]
 assert not broken,broken

@@ -37,7 +37,12 @@ for page_file in P('.').glob('*.html'):
             continue
         target = href.split('#',1)[0]
         if target:
-            assert (page_file.parent/target).exists(), ('broken local link', page_file.name, href)
+            if target.startswith('/'):
+                resolved = P(target.lstrip('/'))
+                if resolved.is_dir(): resolved = resolved/'index.html'
+            else:
+                resolved = page_file.parent/target
+            assert resolved.exists(), ('broken local link', page_file.name, href)
 print('OK links: mọi liên kết nội bộ đều có tệp đích')
 
 modes = {'flashcards','listen','guess','missing','cloze','choice'}

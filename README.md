@@ -1,87 +1,49 @@
-# Tiếng Anh Giao Tiếp Hàng Ngày
+# Tiếng Anh Giao Tiếp Hàng Ngày — bản GitHub Pages phẳng
 
-Website học tiếng Anh miễn phí, chạy tĩnh (static site), không cần backend, cơ sở dữ liệu, API key hoặc gói dịch vụ trả phí.
+## Tất cả tệp nằm ngay thư mục gốc
 
-## Nội dung học
+Gói này được làm phẳng hoàn toàn: **không có thư mục con**. Mở ZIP ra sẽ thấy `index.html`, các trang `.html`, CSS, JavaScript, JSON, hình ảnh, sitemap, robots và các script Python nằm cùng một cấp.
 
-- 3 cấp độ: Sơ cấp (A1–A2), Trung cấp (B1–B2), Cao cấp (C1–C2).
-- Mỗi cấp có 500 bản ghi từ vựng/cụm từ với IPA, nghĩa tiếng Việt, ví dụ song ngữ và nút phát âm. Lưu ý: báo cáo kiểm định đi kèm cho biết số từ gốc khác nhau; một phần bản ghi hiện là biến thể theo ngữ cảnh của cùng từ.
-- Mỗi cấp có 500 hội thoại 6 lượt lời, theo tình huống và có chức năng nghe cả đoạn.
-- 4 kỹ năng riêng: Listening, Speaking, Reading, Writing; mục tiêu và hoạt động luyện tập phân theo cấp độ.
-- Tìm kiếm, lọc chủ đề, phân trang, đánh dấu từ đã học, yêu thích và bài kiểm tra 10 câu.
-- Tiến độ và danh sách yêu thích lưu trên trình duyệt bằng localStorage (trên thiết bị/trình duyệt đang dùng).
+Các URL bài học cũng được đổi sang tên tệp HTML phẳng, ví dụ:
 
-## Chạy thử
+- `tu-vung.html`
+- `tu-vung-gia-dinh.html`
+- `ngu-phap.html`
+- `ngu-phap-cau-dieu-kien.html`
+- `hoi-thoai-mua-sam.html`
 
-Mở `index.html` bằng trình duyệt hiện đại. Để tránh giới hạn `file://` ở một số trình duyệt, có thể chạy máy chủ tĩnh:
+Tên tệp dùng slug không dấu, mỗi trang vẫn có title, meta description, canonical, Open Graph, JSON-LD, H1, hashtags và liên kết nội bộ riêng.
 
-```bash
-python -m http.server 8000
-```
+## Đưa lên GitHub Pages — không cần thư mục `.github`
 
-Sau đó mở `http://localhost:8000`.
+Vì yêu cầu không có bất kỳ thư mục con nào, gói này **không dùng GitHub Actions** (GitHub Actions bắt buộc phải có `.github/workflows/`, tức là một thư mục con). Thay vào đó, dùng tính năng GitHub Pages triển khai trực tiếp từ nhánh:
 
-## Đưa lên GitHub Pages
+1. Tạo repository GitHub.
+2. Giải nén ZIP và upload toàn bộ tệp ở bên trong trực tiếp vào root repository. `index.html` phải nằm ngay tại root.
+3. Vào **Settings → Pages**.
+4. Chọn **Deploy from a branch**.
+5. Chọn branch `main`, folder `/(root)`, nhấn **Save**.
+6. Mỗi lần commit/push tệp mới lên `main`, GitHub Pages tự động xuất bản phiên bản mới.
 
-1. Tạo repository GitHub mới.
-2. Giải nén ZIP và upload **toàn bộ nội dung bên trong thư mục dự án** lên nhánh `main` (bao gồm thư mục ẩn `.github`).
-3. Vào **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**.
-4. Mở tab **Actions**, chờ workflow “Build and deploy to GitHub Pages” chạy xong.
-5. Mở URL được GitHub cấp trong phần Pages hoặc trong kết quả workflow.
+## Cập nhật nội dung và build lại
 
-Workflow tự chạy `python build.py`, kiểm định dữ liệu, kiểm tra cú pháp JavaScript rồi triển khai. Nếu muốn dùng Cloudflare Pages, chọn kết nối repository và đặt build command `python build.py`, output directory `.`.
-
-## Build và kiểm thử
+Khi sửa dữ liệu nguồn, chạy tại máy tính có Python 3:
 
 ```bash
 python build.py
+python seo_expansion.py
 python validate_learning_data.py
-node --check app.js
+python validate_seo.py
 ```
 
-`build.py` tạo/cập nhật các trang SEO và giữ trang học tương tác làm `index.html`. Workflow GitHub Actions chạy build tự động khi có thay đổi trên `main`.
+Sau đó commit/push các tệp đã sinh lên GitHub. Toàn bộ đầu ra được ghi thẳng vào root; script SEO không tạo thư mục bài học.
 
-## Phát âm
+## Lưu ý về URL và tên miền
 
-Nút loa dùng Web Speech API (`speechSynthesis`) của trình duyệt với giọng tiếng Anh mặc định có sẵn trên thiết bị. Giọng và chất lượng có thể khác nhau tùy hệ điều hành/trình duyệt; đây không phải bản ghi âm người bản ngữ. Cần kết nối internet để tải font Google Fonts; chức năng học cốt lõi không phụ thuộc font ngoài.
+Các canonical và sitemap đang dùng tên miền gốc `https://tienganhgiaotiephangngay.pages.dev`. Sau khi GitHub cấp URL mới, cập nhật biến `SITE_URL` trong `seo_expansion.py` và cấu hình URL trong `site.json`, chạy build lại rồi upload. Nếu dùng GitHub Pages dạng `username.github.io/repository/`, cần đặt `SITE_URL` đúng URL có cả tên repository.
 
-## Nguồn tham khảo phương pháp
+## Giới hạn nền tảng
 
-- British Council LearnEnglish: https://learnenglish.britishcouncil.org/free-resources
-- British Council – Listening: https://learnenglish.britishcouncil.org/free-resources/listening
-- British Council – Speaking: https://learnenglish.britishcouncil.org/free-resources/speaking
-- British Council – Reading: https://learnenglish.britishcouncil.org/free-resources/reading
-- BBC Learning English: https://www.bbclearningenglish.org/
-- VOA Learning English: https://learningenglish.voanews.com/
-- Cambridge Dictionary Pronunciation: https://dictionary.cambridge.org/pronunciation/
+GitHub Pages chỉ host website tĩnh. Tìm kiếm, bài tập, trò chơi và lưu tiến độ cục bộ có thể chạy trong trình duyệt; đăng nhập, CMS và đồng bộ nhiều thiết bị cần backend/database riêng.
 
-Bài học, ví dụ và hội thoại trong website được biên soạn/tạo mới theo chủ đề và mục tiêu học; các nguồn trên dùng để tham khảo phương pháp và phân cấp, không sao chép nguyên nội dung của họ.
-
-
-## Games & interactive practice (updated)
-
-Each CEFR band (A1–A2, B1–B2, C1–C2) exposes six activity modes, each drawing from all 500 vocabulary rows: flashcards, listen-and-choose, word guessing, missing-letter completion, sentence gap-fill, and multiple-choice review. This is 3,000 activity records per band (9,000 across the three bands), generated locally in the browser. Important: 500 rows are not 500 distinct headwords; some rows are mechanically generated context variants of the same base word. See QUALITY-AUDIT.json for the exact counts. Listening uses the browser's Speech Synthesis voice and therefore depends on the voices available on the learner's device.
-
-### Quality and standards
-
-The activity design is informed by the Council of Europe's CEFR action-oriented approach and its reception, production and interaction activities, and by activity formats published by British Council LearnEnglish and Cambridge English. The A1–A2 / B1–B2 / C1–C2 grouping is a curriculum reference only; this site is not an accredited CEFR assessment.
-
-Automated validation checks the exact count of vocabulary and dialogues per level, required fields, IPA delimiters, dialogue structure, local links and selected known text defects. It does not prove that every IPA transcription, translation, example sentence or dialogue is linguistically perfect. The original bank contains context-label variants rather than 500 distinct headwords, templated examples and repeated dialogue constructions. These should receive a native-speaker/editorial pass and a vocabulary-bank expansion before being advertised as fully quality-assured international-standard material.
-
-Reference frameworks and activity inspiration:
-- Council of Europe CEFR: https://www.coe.int/en/web/portfolio/the-common-european-framework-of-reference-for-languages-learning-teaching-assessment-cefr-
-- CEFR Companion Volume: https://www.coe.int/en/web/education/newsroom/-/asset_publisher/fkf5o6A9gZZK/content/id/63912058
-- British Council vocabulary games: https://learnenglish.britishcouncil.org/free-resources/vocabulary/games
-- Cambridge English learner activities: https://www.cambridgeenglish.org/learning-english/activities-for-learners
-
-## Bản đồ chương trình A1–C2
-
-Trang chủ có thêm mục **Bản đồ kiến thức A1–C2**, gồm 40 nhóm chủ đề từ vựng, 24 đơn vị ngữ pháp, 22 đơn vị phát âm/IPA, 30 đơn vị cho mỗi kỹ năng nghe–nói–đọc–viết và 40 tình huống giao tiếp thực tế. Đây là bản đồ kiểm kê chương trình và định hướng biên soạn; không nên hiểu rằng mọi đơn vị đã có bài giảng, audio người thật hoặc hệ thống chấm điểm tự động hoàn chỉnh.
-
-## Lưu ý chất lượng dữ liệu
-
-- Website đang có 500 bản ghi từ vựng và 500 hội thoại ở mỗi cấp. Một số bản ghi từ vựng là biến thể/cụm từ gắn nhãn ngữ cảnh, không phải 500 headwords độc lập.
-- Một số ví dụ và câu thoại vẫn có khuôn mẫu/lặp; IPA là dữ liệu máy tạo và cần đối chiếu thủ công.
-- Nút phát âm dùng giọng đọc có sẵn trên thiết bị, không phải audio thu âm người thật.
-- Phân cấp A1–C2 chỉ tham chiếu CEFR, không phải chứng nhận hay bài thi CEFR chính thức.
-- Xem `QUALITY-AUDIT.md` và `QUALITY-AUDIT.json` để biết số liệu và phần việc biên tập còn lại.
+Một số trang được để `noindex,follow` khi nội dung hiện là bản đồ chương trình/hướng dẫn khái quát, nhằm tránh đưa trang mỏng vào sitemap. Hãy bổ sung nội dung thực chất rồi mới bật index.
