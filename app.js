@@ -2,7 +2,7 @@
 'use strict';
 const DATA = window.LEARNING_DATA;
 if (!DATA) return;
-const $ = (s, root=document) => root.querySelector(s);
+const $ = (s, root=document) => root.querySelector(s) || (s[0]==='#' ? document.createElement('div') : null);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 const state = {level:'beginner',tab:'vocabulary',skill:'listening',vocabPage:1,dialoguePage:1,quiz:[],quizIndex:0,score:0,answered:false,activityMode:'',activityItems:[],activityIndex:0,activityScore:0,activityAnswered:false,activityRevealed:false,activityRound:10,activityMatches:[]};
 const PAGE=12;
@@ -103,5 +103,5 @@ $('#vocabSearch').addEventListener('input',()=>{state.vocabPage=1;renderVocab()}
 $('#dialogueSearch').addEventListener('input',()=>{state.dialoguePage=1;renderDialogues()});$('#dialogueTopic').addEventListener('change',()=>{state.dialoguePage=1;renderDialogues()});
 $('#mobileMenu').addEventListener('click',()=>$('.main-nav').classList.toggle('open'));
 $('#year').textContent=new Date().getFullYear();
-setLevel('beginner');setTab('vocabulary');
+setLevel('beginner');setTab(document.body.dataset.tab||'vocabulary');
 })();

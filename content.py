@@ -80,6 +80,7 @@ main=[(k,tabs(v,k)) for k,v in zip(['🎧 Nghe','🗣️ Nói','📚 Đọc','�
 sec='<!--bh--><section class="section" id="lessons"><h2>Kho bài học theo kỹ năng</h2>'+tabs(main,'m')+'</section><!--/bh-->\n'
 h=P('app-index.html').read_text('utf-8')
 h=re.sub(r'<!--bh-->.*?<!--/bh-->\n','',h,flags=re.S)
+h=re.sub(r'<section class="section curriculum-section" id="curriculum".*?</section>\n?','',h,flags=re.S)
 h=h.replace('<section class="section" id="phrases">',sec+render_curriculum()+'<section class="section" id="phrases">')
 # mẫu câu: ghi sẵn vào HTML
 ph=''.join(f'<article><h3>{n}</h3>'+''.join('<button type="button" class="phrase"><b>{}</b><span>{}</span></button>'.format(*r.split('|')) for r in b.split(';'))+'</article>' for n,b in re.findall(r"^'([^']+)':`([^`]+)`",P('extra.js').read_text('utf-8'),re.M))
@@ -87,8 +88,8 @@ h=re.sub(r'(<div class="phrase-grid" id="phraseList">).*?(</div>)',lambda m:m[1]
 if 'href="#lessons"' not in h:h=h.replace('<a href="#learn">','<a href="#lessons">Kho bài học</a><a href="#learn">',1)
 P('app-index.html').write_text(h,'utf-8')
 # chương trình chi tiết cho trang Khóa học
-c=json.loads(P('site.json').read_text('utf-8'))
+c=json.loads(P('seo.json').read_text('utf-8'))
 for p in c['trang']:
     if p['slug']=='khoa-hoc':
         p['body']=p['body'].split('<!--ct-->')[0]+'<!--ct--><h2>Chương trình tự học theo cấp độ</h2>'+''.join(f'<h3>Cấp {a}</h3><p>Nội dung: {b}. Hoàn thành khi: {d.lower()}.</p>' for a,b,d in R)
-P('site.json').write_text(json.dumps(c,ensure_ascii=False,indent=1),'utf-8')
+P('seo.json').write_text(json.dumps(c,ensure_ascii=False,indent=1),'utf-8')

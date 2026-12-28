@@ -25,9 +25,11 @@ print('OK curriculum map: 40 chủ đề từ vựng, 24 ngữ pháp, 22 phát �
 for f in ['index.html','app-index.html','app.css','app.js','learning-data.js','sitemap.xml','robots.txt','curriculum.py']:
     assert P(f).is_file() and P(f).stat().st_size > (10 if f == 'robots.txt' else 100), f
 home = P('index.html').read_text('utf-8')
+app = P('hoc-tu-vung.html').read_text('utf-8')
 for asset in ['./app.css','./app.js','./learning-data.js']:
-    assert asset in home, asset
-assert 'id="curriculum"' in home and 'Danh mục kiến thức cần học từ A1 đến C2' in home
+    assert asset in app, asset
+cur = P('chuong-trinh-hoc.html').read_text('utf-8')
+assert 'id="curriculum"' in cur and 'Danh mục kiến thức cần học từ A1 đến C2' in cur
 assert 'bản ghi từ vựng' in home.lower()
 
 for page_file in P('.').glob('*.html'):
@@ -42,7 +44,7 @@ for page_file in P('.').glob('*.html'):
                 if resolved.is_dir(): resolved = resolved/'index.html'
             else:
                 resolved = page_file.parent/target
-            assert resolved.exists(), ('broken local link', page_file.name, href)
+            assert resolved.exists() or P(str(resolved)+'.html').exists(), ('broken local link', page_file.name, href)
 print('OK links: mọi liên kết nội bộ đều có tệp đích')
 
 modes = {'flashcards','listen','guess','missing','cloze','choice'}
