@@ -155,3 +155,4 @@ for s in slugs:
 short=sum(len(x)<120 for x in descs)
 print(f'Trang: {len(slugs)} (index {len(idx)}) | title trùng: {len(slugs)-len(titles)} | desc trùng: {len(slugs)-len(descs)} | desc<120: {short} | link hỏng: {len(broken)} | lỗi H1/kw: {len(bad)}')
 if broken or bad or short or len(titles)<len(slugs) or len(descs)<len(slugs): print(broken[:5],bad[:5]);sys.exit(1)
+run('finalize.py')
